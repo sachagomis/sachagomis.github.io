@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Sacha Gomis</title>
+<meta name="description" content="Portfolio de Sacha Gomis — design graphique, print et plurimédia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Chewy&display=swap">
+<style>
+/* Layout : feuille d'impression — grande typo, planches de projets avec traits de coupe, repères CMJN */
+:root {
+  --paper: #f2f1f8;
+  --sheet: #fbfbfe;
+  --ink: #1d1b4a;
+  --ink-soft: #55547a;
+  --indigo: #3e3d7f;
+  --lavender: #9a98c8;
+  --rule: #d6d4ea;
+  --magenta: #e6007e;
+  --cyan: #009fe3;
+  --yellow: #ffed00;
+  --key: #1d1b4a;
+  --display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Consolas", monospace;
+  --gutter-l: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #13122a; --sheet: #1c1b3a; --ink: #ecebfa; --ink-soft: #a9a8c9;
+    --indigo: #b4b2f0; --lavender: #6d6ab0; --rule: #302f58; --key: #ecebfa;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #13122a; --sheet: #1c1b3a; --ink: #ecebfa; --ink-soft: #a9a8c9;
+  --indigo: #b4b2f0; --lavender: #6d6ab0; --rule: #302f58; --key: #ecebfa;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--magenta); outline-offset: 3px; }
+.mono { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+.logo { font-family: var(--display); font-weight: 800; font-size: 20px; text-decoration: none; letter-spacing: -.02em; }
+.logo span { color: var(--magenta); }
+nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
+nav a { text-decoration: none; font-weight: 500; font-size: 15px; }
+nav a:hover { color: var(--magenta); }
+
+.hero .wrap { padding-block: clamp(48px, 9vw, 110px) 40px; display: grid; gap: 28px; }
+.hero h1 { font-family: var(--display); font-weight: 800; font-size: clamp(56px, 13vw, 168px); line-height: .88; letter-spacing: -.045em; margin: 0; color: var(--ink); }
+.hero h1 .l2 { display: block; color: var(--indigo); padding-left: .55em; }
+.hero-foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.hero-foot p { margin: 0; max-width: 34ch; font-size: clamp(18px, 2vw, 21px); line-height: 1.45; }
+.hero-foot strong { font-weight: 600; }
+.colorbar { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+.colorbar .patches { display: flex; }
+.colorbar .patches i { width: 30px; height: 30px; display: block; }
+.colorbar .mono { color: var(--ink-soft); }
+.reg { width: 34px; height: 34px; }
+
+
+.ticker { overflow: hidden; border-block: 1px solid var(--rule); padding-block: clamp(14px, 2vw, 22px); margin-top: 8px; }
+.ticker-track { display: flex; width: max-content; align-items: center; gap: clamp(20px, 3vw, 40px); animation: defile 45s linear infinite; }
+.ticker span { font-family: var(--display); font-weight: 800; font-size: clamp(32px, 5vw, 64px); letter-spacing: -.03em; line-height: 1.05; white-space: nowrap; color: transparent; -webkit-text-stroke: 1.5px var(--ink); }
+.ticker span:nth-of-type(3n+1) { color: var(--indigo); -webkit-text-stroke: 0; }
+.ticker i { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--key); }
+.ticker i:nth-of-type(4n+1) { background: var(--cyan); } .ticker i:nth-of-type(4n+2) { background: var(--magenta); } .ticker i:nth-of-type(4n+3) { background: var(--yellow); }
+.ticker:hover .ticker-track { animation-play-state: paused; }
+@keyframes defile { to { transform: translateX(-50%); } }
+
+section.block { padding-block: clamp(64px, 9vw, 120px); }
+.sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 32px; margin-bottom: 40px; }
+.sec-head h2 { font-family: var(--display); font-weight: 800; font-size: clamp(40px, 6.5vw, 80px); letter-spacing: -.035em; line-height: .95; margin: 0; text-wrap: balance; }
+.sec-head p { margin: 0; max-width: 46ch; color: var(--ink-soft); }
+
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 56px) clamp(20px, 3vw, 40px); }
+.card { display: block; text-decoration: none; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; text-align: left; font: inherit; width: 100%; }
+@media (min-width: 761px) { .card:not(.feature):nth-child(odd):not(:first-child) { margin-top: clamp(0px, 7vw, 90px); } }
+.plate { position: relative; background: var(--sheet); padding: clamp(28px, 4vw, 44px); aspect-ratio: 4 / 4.4; display: grid; place-items: center; transition: transform .35s ease; }
+.plate img { max-height: 100%; max-width: 100%; object-fit: contain; display: block; box-shadow: 0 18px 40px -22px rgba(20, 18, 60, .55); transition: transform .45s ease; }
+.card:hover .plate img, .card:focus-visible .plate img { transform: scale(1.035) rotate(-.6deg); }
+.crop { position: absolute; width: 18px; height: 18px; pointer-events: none; }
+.crop::before, .crop::after { content: ""; position: absolute; background: var(--ink); opacity: .55; }
+.crop::before { width: 18px; height: 1px; }
+.crop::after { width: 1px; height: 18px; }
+.crop.tl { top: 10px; left: 10px; } .crop.tl::before { top: 8px; left: -4px; } .crop.tl::after { left: 8px; top: -4px; }
+.crop.tr { top: 10px; right: 10px; } .crop.tr::before { top: 8px; right: -4px; } .crop.tr::after { right: 8px; top: -4px; }
+.crop.bl { bottom: 10px; left: 10px; } .crop.bl::before { bottom: 8px; left: -4px; } .crop.bl::after { left: 8px; bottom: -4px; }
+.crop.br { bottom: 10px; right: 10px; } .crop.br::before { bottom: 8px; right: -4px; } .crop.br::after { right: 8px; bottom: -4px; }
+.meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 16px; border-top: 1px solid var(--rule); margin-top: 16px; }
+.meta h3 { font-family: var(--display); font-weight: 600; font-size: clamp(24px, 2.6vw, 32px); letter-spacing: -.02em; margin: 0; line-height: 1.1; }
+.meta .mono { color: var(--ink-soft); text-align: right; }
+.card:hover h3 { color: var(--magenta); }
+.more { display: inline-flex; gap: 6px; align-items: center; margin-top: 6px; font-size: 14px; color: var(--ink-soft); }
+
+.about { background: var(--sheet); border-block: 1px solid var(--rule); }
+.about-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); }
+.about-grid > * { min-width: 0; }
+.about h2 { font-family: var(--display); font-weight: 800; font-size: clamp(40px, 6.5vw, 80px); letter-spacing: -.035em; line-height: .95; margin: 0 0 28px; }
+.about p { margin: 0 0 1em; max-width: 62ch; }
+.lead { font-size: clamp(20px, 2.2vw, 24px); line-height: 1.4; font-weight: 500; }
+.specs { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.specs li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.specs .mono { color: var(--ink-soft); padding-top: 4px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1px solid var(--ink); padding: 3px 12px; border-radius: 999px; font-size: 14px; }
+
+.contact h2 { font-family: var(--display); font-weight: 800; font-size: clamp(48px, 9vw, 120px); letter-spacing: -.045em; line-height: .9; margin: 12px 0 24px; text-wrap: balance; }
+.contact-intro { margin: 0 0 40px; max-width: 46ch; font-size: clamp(18px, 2vw, 21px); color: var(--ink-soft); }
+.contact-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.contact-list li { display: grid; grid-template-columns: 140px minmax(0, 1fr) auto; align-items: center; gap: 12px 24px; padding: 22px 0; border-bottom: 1px solid var(--rule); }
+.contact-big { font-family: var(--display); font-weight: 600; font-size: clamp(22px, 3.4vw, 40px); letter-spacing: -.02em; text-decoration: none; overflow-wrap: anywhere; min-width: 0; }
+.contact-big:hover { color: var(--magenta); }
+.contact-note { color: var(--ink-soft); font-size: 15px; }
+@media (max-width: 760px) { .contact-list li { grid-template-columns: minmax(0, 1fr); gap: 8px; } .contact-list .btn { justify-self: start; } }
+.avail { display: inline-flex; align-items: center; gap: 10px; justify-self: start; border: 1px solid var(--ink); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 500; text-decoration: none; }
+.avail:hover { border-color: var(--magenta); color: var(--magenta); }
+.avail i { width: 8px; height: 8px; border-radius: 50%; background: #22b573; box-shadow: 0 0 0 4px rgba(34, 181, 115, .2); }
+.hero-intro { display: grid; gap: 18px; }
+.xp-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); }
+.xp-grid > * { min-width: 0; }
+.xp-head { color: var(--ink-soft); margin: 0 0 12px; font-weight: 500; }
+.xp-head:not(:first-child) { margin-top: 36px; }
+.xp { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.xp > li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--rule); }
+.xp-year { font-family: var(--display); font-weight: 800; font-size: 22px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.xp strong { display: block; font-family: var(--display); font-weight: 600; font-size: 22px; line-height: 1.2; }
+.xp-meta { display: block; color: var(--ink-soft); margin-top: 4px; }
+.xp ul { margin: 10px 0 0; padding-left: 18px; color: var(--ink-soft); }
+.xp ul li { margin: 2px 0; }
+.xp > li.next .xp-year, .xp > li.next strong { color: var(--magenta); }
+.xp > li.next { border-bottom-style: dashed; }
+@media (max-width: 760px) { .xp-grid { grid-template-columns: minmax(0, 1fr); } .xp > li { grid-template-columns: 84px minmax(0, 1fr); } .xp-year { font-size: 18px; } }
+footer { padding-block: 40px calc(40px + env(safe-area-inset-bottom, 0px)); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--ink-soft); }
+
+dialog { border: 0; padding: 0; margin: 0; width: 100%; max-width: 100%; height: 100%; max-height: 100%; background: var(--paper); color: var(--ink); }
+dialog::backdrop { background: rgba(10, 8, 30, .6); }
+dialog[open] { animation: rise .4s cubic-bezier(.2, .8, .2, 1); }
+@keyframes rise { from { transform: translateY(24px); opacity: .4; } to { transform: none; opacity: 1; } }
+.d-bar { position: sticky; top: 0; z-index: 2; background: var(--paper); border-bottom: 1px solid var(--rule); padding-top: env(safe-area-inset-top, 0px); }
+.d-bar .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: 12px; }
+.btn { font: inherit; font-weight: 500; font-size: 15px; background: none; color: var(--ink); border: 1px solid var(--ink); border-radius: 999px; padding: 7px 16px; cursor: pointer; }
+.btn:hover { background: var(--ink); color: var(--paper); }
+.d-nav { display: flex; gap: 8px; }
+.d-body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); padding-block: 40px 80px; align-items: start; }
+.d-body > * { min-width: 0; }
+.d-imgs { display: grid; gap: 24px; }
+.d-imgs figure { margin: 0; background: var(--sheet); padding: clamp(20px, 3vw, 40px); position: relative; }
+.d-imgs img { display: block; margin: 0 auto; max-height: 82vh; width: auto; }
+.d-imgs figcaption { margin-top: 12px; color: var(--ink-soft); }
+.d-text { position: sticky; top: 90px; }
+.d-text h2 { font-family: var(--display); font-weight: 800; font-size: clamp(44px, 6vw, 76px); letter-spacing: -.04em; line-height: .92; margin: 8px 0 24px; }
+.d-text p { margin: 0 0 1em; }
+.btn-link { display: inline-block; margin-top: 12px; text-decoration: none; background: var(--ink); color: var(--paper); padding: 10px 20px; }
+.btn-link:hover { background: var(--magenta); border-color: var(--magenta); color: #fff; }
+.d-text .specs { margin-bottom: 28px; }
+
+.card.feature { grid-column: 1 / -1; }
+.card.feature .plate { aspect-ratio: 16 / 7; display: flex; align-items: center; justify-content: center; gap: clamp(8px, 4vw, 64px); background: linear-gradient(115deg, #fff6ea 0%, #ffe3c4 55%, #cdeefc 100%); }
+.card.feature .plate img { box-shadow: none; }
+.card.feature .f-logo { max-width: 48%; max-height: 120%; }
+.f-swatches { display: flex; flex-direction: column; gap: clamp(6px, 1vw, 12px); }
+.f-swatches i { display: block; width: clamp(26px, 4.5vw, 56px); aspect-ratio: 1; border-radius: 50%; }
+.tag-wip { display: inline-block; vertical-align: middle; font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; border: 1px dashed var(--magenta); color: var(--magenta); padding: 3px 8px; border-radius: 999px; margin-left: 6px; }
+.d-case { padding-block: 0 96px; display: grid; gap: clamp(56px, 7vw, 88px); }
+.case-title { font-family: var(--display); font-weight: 800; font-size: clamp(30px, 4vw, 48px); letter-spacing: -.03em; margin: 0 0 24px; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.step { background: var(--sheet); border: 1px solid var(--rule); padding: 20px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.step strong { font-family: var(--display); font-size: 21px; line-height: 1.15; }
+.step p { margin: 0; font-size: 15px; color: var(--ink-soft); flex: 1; }
+.step .mono { color: var(--ink-soft); }
+.step.next { background: none; border: 1.5px dashed var(--lavender); }
+.pill { align-self: flex-start; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
+.pill.ok { background: var(--ink); color: var(--paper); }
+.pill.no { border: 1px solid var(--magenta); color: var(--magenta); }
+.pill.wip { border: 1px dashed var(--ink); }
+.brand-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.brand-card { background: var(--sheet); border: 1px solid var(--rule); padding: clamp(20px, 3vw, 32px); display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.brand-card > .mono { color: var(--ink-soft); }
+.brand-card p { margin: 0; }
+.brand-card.span2 { grid-column: 1 / -1; }
+.logos { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 12px; }
+.logo-tile { margin: 0; overflow: hidden; aspect-ratio: 1 / .78; display: grid; place-items: center; }
+.logo-tile img { width: 100%; height: 100%; object-fit: cover; }
+.logo-tile.light { background: #ffffff; border: 1px solid var(--rule); }
+.logo-tile.light img { object-fit: contain; transform: scale(1.25); }
+.swatches { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.swatches li { display: flex; align-items: center; gap: 14px; }
+.swatches i { width: 52px; height: 52px; flex: none; }
+.swatches span { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; min-width: 0; }
+.swatches code { font-family: var(--mono); font-size: 12px; color: var(--ink-soft); }
+.swatches em { flex-basis: 100%; font-style: normal; font-size: 14px; color: var(--ink-soft); }
+.chewy-big, .chewy-name, .chewy-alpha, .slogans b { font-family: "Chewy", "Comic Sans MS", cursive; color: #ee7529; }
+.chewy-big { font-size: 96px; line-height: .9; }
+.chewy-name { font-size: 28px; }
+.chewy-alpha { font-size: 20px; line-height: 1.4; color: var(--ink) !important; }
+.slogans { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.slogans li { font-size: 19px; line-height: 1.3; padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
+.slogans li:last-child { border-bottom: 0; }
+.slogans b { font-weight: 400; font-size: 22px; }
+.lead-sm { font-size: 20px; font-weight: 500; }
+.slides { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 24px; }
+.slides figure { margin: 0; min-width: 0; }
+.slides img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--rule); }
+.slides figcaption { margin-top: 6px; color: var(--ink-soft); font-size: 11px; }
+@media (max-width: 900px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .slides { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .brand-grid, .steps { grid-template-columns: minmax(0, 1fr); } .card.feature .plate { aspect-ratio: 4 / 3; } .logos { grid-template-columns: 1fr 1fr; } .logo-tile.light { grid-column: 1 / -1; } }
+@media (max-width: 760px) {
+  nav ul { gap: 16px; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .card:nth-child(n) { margin-top: 0; }
+  .about-grid, .d-body { grid-template-columns: minmax(0, 1fr); }
+  .d-text { position: static; }
+  .specs li { grid-template-columns: 96px minmax(0, 1fr); }
+  .hero h1 .l2 { padding-left: .3em; }
+}
+@media (max-width: 520px) { nav a[href="#apropos"], nav a[href="#parcours"] { display: none; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top">Sacha Gomis<span>.</span></a>
+    <nav aria-label="Navigation principale">
+      <ul>
+        <li><a href="#projets">Projets</a></li>
+        <li><a href="#parcours">Parcours</a></li>
+        <li><a href="#apropos">À propos</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="mono" style="color:var(--ink-soft)">Portfolio · Design graphique · Print &amp; plurimédia</div>
+      <h1>Sacha<span class="l2">Gomis</span></h1>
+      <div class="hero-foot">
+        <div class="hero-intro"><p>Étudiant en <strong>RPIP</strong>, je conçois des visuels qui transmettent un message : identités de marque, affiches, couvertures, photomontages et présentations.</p><a class="avail" href="#contact"><i></i>Recherche une alternance · BTS Communication · septembre 2027</a></div>
+        <div class="colorbar" aria-hidden="true">
+          <svg class="reg" viewBox="0 0 34 34"><circle cx="17" cy="17" r="9" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="17" cy="17" r="4" fill="currentColor"/><path d="M17 0v34M0 17h34" stroke="currentColor" stroke-width="1.2"/></svg>
+          <div class="patches"><i style="background:var(--cyan)"></i><i style="background:var(--magenta)"></i><i style="background:var(--yellow)"></i><i style="background:var(--key)"></i></div>
+          <span class="mono">C · M · J · N</span>
+        </div>
+      </div>
+    </div>
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track"><span>Photomontage</span><i></i><span>Affiche</span><i></i><span>Typographie</span><i></i><span>Identité visuelle</span><i></i><span>Mise en page</span><i></i><span>Impression</span><i></i><span>Détourage</span><i></i><span>Plurimédia</span><i></i><span>Photomontage</span><i></i><span>Affiche</span><i></i><span>Typographie</span><i></i><span>Identité visuelle</span><i></i><span>Mise en page</span><i></i><span>Impression</span><i></i><span>Détourage</span><i></i><span>Plurimédia</span><i></i></div>
+    </div>
+  </section>
+
+  <section class="block" id="projets">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Projets</h2>
+        <p>Une sélection de mes réalisations en design graphique. Chaque projet a son contexte, ses intentions et ses choix graphiques. Cliquez sur un projet pour lire sa présentation complète.</p>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="block" id="parcours">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Parcours</h2>
+        <p>Mes stages et ma formation, de l'atelier de pose à la communication d'une ville.</p>
+      </div>
+      <div class="xp-grid">
+        <div>
+          <h3 class="xp-head mono">Expériences</h3>
+          <ol class="xp">
+          <li><span class="xp-year">2026</span><div><strong>Mairie du Plessis-Robinson</strong><span class="xp-meta mono">Stage · 8 semaines · Le Plessis-Robinson</span><ul><li>Communication sur les réseaux sociaux</li><li>Communication visuelle</li></ul></div></li>
+          <li><span class="xp-year">2024</span><div><strong>Pano Boutique</strong><span class="xp-meta mono">Stage · 6 semaines · Clamart</span><ul><li>Pose de vinyles sur vitrines</li><li>Pose de vinyles sur véhicules</li><li>Visites clients</li></ul></div></li>
+          <li><span class="xp-year">2023</span><div><strong>American School of Paris</strong><span class="xp-meta mono">Stage · 1 semaine · Saint-Cloud</span><ul><li>Formatage et réinitialisation d'ordinateurs Mac</li><li>Résolution de petits problèmes techniques</li></ul></div></li>
+          </ol>
+        </div>
+        <div>
+          <h3 class="xp-head mono">Formation</h3>
+          <ol class="xp">
+          <li class="next"><span class="xp-year">2027</span><div><strong>BTS Communication en alternance</strong><span class="xp-meta mono">Formation visée · dès septembre 2027</span><ul><li>Rythme : 2 jours en entreprise / 3 jours en formation, puis 3 / 2</li></ul></div></li>
+          <li><span class="xp-year">2024 – 2027</span><div><strong>Bac Pro RPIP · Lycée Jean Monnet</strong><span class="xp-meta mono">En terminale · Vaucresson</span><ul><li>Réalisation de Produits Imprimés et Plurimédia</li></ul></div></li>
+          </ol>
+          <h3 class="xp-head mono">Diplômes et attestations</h3>
+          <div class="chips"><span class="chip">Brevet des collèges</span><span class="chip">Certification Pix</span><span class="chip">Premiers Secours Citoyen</span><span class="chip">ASSR 1 et 2</span><span class="chip">Attestation JDC</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block about" id="apropos">
+    <div class="wrap about-grid">
+      <div>
+        <h2>À propos</h2>
+        <p class="lead">Je suis étudiant en formation RPIP (Réalisation de Produits Imprimés et Plurimédia), où je développe des compétences en impression, mise en page et production graphique.</p>
+        <p>Je m'intéresse particulièrement au design graphique et à la communication visuelle. J'aime concevoir des visuels et réfléchir à la meilleure façon de transmettre un message à travers l'image et le design.</p>
+        <p>Même si ma formation est centrée sur les métiers de l'imprimerie et du plurimédia, je développe aussi des projets personnels afin d'explorer ma créativité et construire mon univers visuel.</p>
+        <p>Ce portfolio est un projet que je continuerai à enrichir jusqu'en terminale et après mes études. Il montre mon évolution et mes compétences, et me servira à trouver un emploi dans le design graphique.</p>
+      </div>
+      <ul class="specs">
+        <li><span class="mono">Formation</span><span>Bac Pro RPIP — Réalisation de Produits Imprimés et Plurimédia</span></li>
+        <li><span class="mono">Domaines</span><span>Design graphique, communication visuelle, mise en page, impression</span></li>
+        <li><span class="mono">Outils</span><span class="chips"><span class="chip">InDesign</span><span class="chip">Illustrator</span><span class="chip">Photoshop</span><span class="chip">Canva</span></span></li>
+        <li><span class="mono">Savoir-faire</span><span>Détourage, photomontage, typographie, hiérarchie visuelle, identité visuelle</span></li>
+        <li><span class="mono">Langues</span><span>Français (langue maternelle), anglais (niveau scolaire)</span></li>
+        <li><span class="mono">Qualités</span><span>Créatif, sérieux, curieux, organisé, sens du détail, esprit d'équipe</span></li>
+        <li><span class="mono">Recherche</span><span>Alternance en BTS Communication, dès septembre 2027</span></li>
+      </ul>
+    </div>
+  </section>
+  <section class="block contact" id="contact">
+    <div class="wrap">
+      <div class="mono" style="color:var(--ink-soft)">Alternance · BTS Communication · septembre 2027</div>
+      <h2>Travaillons<br>ensemble.</h2>
+      <p class="contact-intro">Je recherche une alternance en communication et marketing, en BTS Communication à partir de septembre 2027. Vous cherchez un profil créatif, à l'aise en print comme en digital ? Écrivez-moi, je réponds rapidement.</p>
+      <ul class="contact-list">
+        <li>
+          <span class="mono">Email</span>
+          <a class="contact-big" href="mailto:sachagomispro@gmail.com">sachagomispro@gmail.com</a>
+          <button class="btn" type="button" id="copy-mail">Copier</button>
+        </li>
+        <li>
+          <span class="mono">Téléphone</span>
+          <a class="contact-big" href="tel:+33647110647">06 47 11 06 47</a>
+          <span class="contact-note">De préférence, laissez un message.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap mono">
+    <span>© 2026 Sacha Gomis</span>
+    <a href="#top">Haut de page ↑</a>
+  </div>
+</footer>
+
+<dialog id="detail" aria-labelledby="d-title">
+  <div class="d-bar">
+    <div class="wrap">
+      <button class="btn" id="d-close" type="button">← Retour aux projets</button>
+      <div class="d-nav">
+        <button class="btn" id="d-prev" type="button" aria-label="Projet précédent">←</button>
+        <button class="btn" id="d-next" type="button" aria-label="Projet suivant">→</button>
+      </div>
+    </div>
+  </div>
+  <div class="wrap d-body">
+    <div class="d-imgs" id="d-imgs"></div>
+    <div class="d-text">
+      <div class="mono" id="d-kicker" style="color:var(--magenta)"></div>
+      <h2 id="d-title"></h2>
+      <ul class="specs" id="d-specs"></ul>
+      <div id="d-text"></div>
+    </div>
+  </div>
+  <div class="wrap d-case" id="d-case" hidden></div>
+</dialog>
+
+<template id="case-panaya">
+  <section class="case-block">
+    <h3 class="case-title">Mon parcours</h3>
+    <ol class="steps">
+      <li class="step"><span class="mono">Étape 1</span><strong>Le cahier des charges</strong><p>Commanditaire : un entrepreneur et investisseur. Partenaire : l'EREA Jean Monnet. Le produit : une boisson sans alcool et non gazeuse à la panela.</p><span class="pill ok">Fait</span></li>
+      <li class="step"><span class="mono">Étape 2</span><strong>Le nom et le symbole</strong><p>Panaya, inspiré de la panela, l'ingrédient phare. Une goutte d'eau pour la fraîcheur, la pureté et la légèreté.</p><span class="pill ok">Fait</span></li>
+      <li class="step"><span class="mono">Étape 3</span><strong>Charte graphique V1</strong><p>Logo, couleurs, typographie et slogans réunis dans une première charte graphique.</p><span class="pill no">Non validée</span></li>
+      <li class="step next"><span class="mono">Étape 4</span><strong>Version suivante</strong><p>Prise en compte des retours et nouvelle proposition. La suite arrive sur cette page.</p><span class="pill wip">En cours</span></li>
+    </ol>
+  </section>
+  <section class="case-block">
+    <h3 class="case-title">Charte graphique · V1</h3>
+    <div class="brand-grid">
+      <div class="brand-card span2">
+        <span class="mono">Logo et variantes</span>
+        <div class="logos">
+          <figure class="logo-tile light"><img src="https://static.wixstatic.com/media/a14b4c_8fbf50f76cea48b2a6d8b5e4de5bf566~mv2.png/v1/fit/w_900,h_900,q_90,enc_auto/panaya-logo.png" alt="Logo Panaya orange et bleu ciel sur fond blanc"></figure>
+          <figure class="logo-tile"><img src="https://static.wixstatic.com/media/a14b4c_8e4c7c4bbf3846748e8c4a5aeaef89f3~mv2.png/v1/fit/w_600,h_600,q_90,enc_auto/panaya-logo-noir.png" alt="Variante du logo Panaya sur fond noir"></figure>
+          <figure class="logo-tile"><img src="https://static.wixstatic.com/media/a14b4c_8660dd6864f34f529d516ce2078770ab~mv2.png/v1/fit/w_600,h_600,q_90,enc_auto/panaya-logo-bleu.png" alt="Variante du logo Panaya en blanc sur fond bleu océan"></figure>
+        </div>
+        <p>Un logo frais, coloré et plein de vitalité, avec un lettrage joyeux et facile à retenir. L'orange évoque la chaleur, le bleu ciel la fraîcheur.</p>
+      </div>
+      <div class="brand-card">
+        <span class="mono">Palette</span>
+        <ul class="swatches">
+          <li><i style="background:#ee7529"></i><span><b>Orange Panaya</b><code>#EE7529</code><em>Énergie et chaleur</em></span></li>
+          <li><i style="background:#f39719"></i><span><b>Orange soleil</b><code>#F39719</code><em>Optimisme et vitalité</em></span></li>
+          <li><i style="background:#68c9f2"></i><span><b>Bleu ciel</b><code>#68C9F2</code><em>Fraîcheur et légèreté</em></span></li>
+          <li><i style="background:#215aa6"></i><span><b>Bleu océan</b><code>#215AA6</code><em>Confiance et profondeur</em></span></li>
+        </ul>
+      </div>
+      <div class="brand-card">
+        <span class="mono">Typographie</span>
+        <p class="chewy-big">Aa</p>
+        <p class="chewy-name">Chewy Regular</p>
+        <p class="chewy-alpha">ABCDEFGHIJKLM<br>abcdefghijklm · 0123456789</p>
+        <p>Une typographie gourmande et joyeuse, qui apporte une touche de fraîcheur et donne envie.</p>
+      </div>
+      <div class="brand-card">
+        <span class="mono">Slogans</span>
+        <ul class="slogans">
+          <li><b>Panaya,</b> le goût qui te fait voyager !</li>
+          <li><b>Panaya,</b> plus qu'une boisson, une sensation !</li>
+          <li><b>Panaya,</b> savoure l'instant !</li>
+        </ul>
+      </div>
+      <div class="brand-card">
+        <span class="mono">Cible et valeurs</span>
+        <p class="lead-sm">Une boisson pour tout le monde.</p>
+        <div class="chips"><span class="chip">Entraide</span><span class="chip">Solidarité</span><span class="chip">Conviction</span><span class="chip">Partage</span><span class="chip">Évasion</span></div>
+      </div>
+    </div>
+  </section>
+</template>
+<script>
+const M = "https://static.wixstatic.com/media/";
+const FIT = "/v1/fit/w_1600,h_1600,q_85,enc_auto/";
+const projects = [
+  {
+    id: "panaya", title: "Panaya", kind: "Identité de marque", feature: true, status: "En cours · V1", caseTpl: "case-panaya",
+    cover: { logo: "https://static.wixstatic.com/media/a14b4c_8fbf50f76cea48b2a6d8b5e4de5bf566~mv2.png/v1/fit/w_900,h_900,q_90,enc_auto/panaya-logo.png", drink: "https://static.wixstatic.com/media/a14b4c_ff3e7ce32200405692d041737e191872~mv2.png/v1/fit/w_900,h_900,q_90,enc_auto/panaya-boisson.png" },
+    specs: [["Contexte", "Commanditaire entrepreneur et investisseur, avec l'EREA Jean Monnet"], ["Ma mission", "Trouver le nom, le logo et les couleurs, puis créer la charte graphique"], ["Outil", "Canva"], ["Statut", "En cours : V1 non validée"]],
+    images: [
+      { src: "https://static.wixstatic.com/media/a14b4c_8fbf50f76cea48b2a6d8b5e4de5bf566~mv2.png/v1/fit/w_900,h_900,q_90,enc_auto/panaya-logo.png", alt: "Logo Panaya orange et bleu ciel", cap: "Logo principal · V1" }
+    ],
+    text: [
+      "Je participe à la création de l'identité visuelle de Panaya, une boisson sans alcool et non gazeuse à base de panela. Ma mission : trouver le nom, créer le logo et choisir les couleurs, puis réunir le tout dans une charte graphique.",
+      "Le nom Panaya se rapproche de la panela, l'ingrédient phare de la boisson. La goutte d'eau symbolise la fraîcheur, la pureté et la légèreté. Le message : une boisson pour tout le monde, qui fait voyager.",
+      "Cette première version de la charte n'a pas été validée. Je la garde ici parce qu'elle fait partie du processus : on y voit mes choix de départ, et les versions suivantes viendront s'ajouter à cette page."
+    ]
+  },
+  {
+    id: "hybridation", title: "Hybridation", kind: "Photomontage",
+    specs: [["Contexte", "Cours de Photoshop"], ["Outil", "Photoshop"], ["Technique", "Détourage, photomontage"]],
+    images: [
+      { src: M + "a14b4c_752bf48a425740209ccd869605c6e05e~mv2.png" + FIT + "hybridation-loup.png", alt: "Troupeau de moutons dont l'un a une tête de loup", cap: "Un loup dans la bergerie" },
+      { src: M + "a14b4c_9768351a51bb4d6caebd8def9c8802f6~mv2.jpg" + FIT + "hybridation-singe.jpg", alt: "Danseuse en tenue noire dont le visage est remplacé par celui d'un chimpanzé", cap: "Élégance et animalité" }
+    ],
+    text: [
+      "Ce projet a été réalisé dans le cadre d'un cours de Photoshop consacré au détourage et au photomontage. L'objectif était de créer des hybridations entre différents sujets afin de découvrir les outils de sélection.",
+      "J'ai réalisé deux compositions. La première représente un troupeau de moutons dont l'un possède une tête de loup, en référence à l'expression « un loup dans la bergerie ». La seconde montre un modèle dont le visage est remplacé par celui d'un chimpanzé, créant un contraste entre l'élégance de la tenue et l'aspect animal.",
+      "J'ai porté une attention particulière au détourage, aux proportions ainsi qu'à l'harmonisation des couleurs, de la lumière et des ombres afin de rendre chaque montage crédible.",
+      "Ce projet m'a permis d'explorer les bases du photomontage tout en développant ma maîtrise des outils de détourage et de l'intégration d'éléments dans Photoshop."
+    ]
+  },
+  {
+    id: "true-africa", title: "True Africa", kind: "Couverture de jeu de cartes",
+    specs: [["Contexte", "Projet de groupe, classe RPIP"], ["Support", "Couverture de jeu de cartes"], ["Thème", "Déconstruire les clichés sur l'Afrique"]],
+    images: [{ src: M + "a14b4c_5d2b5267da5e4781b9c5731c903a88e3~mv2.png" + FIT + "true-africa.png", alt: "Couverture du jeu True Africa sur un motif de tissu wax rouge, orange et violet", cap: "Motif inspiré du tissu wax" }],
+    text: [
+      "Ce projet a été réalisé dans le cadre d'un travail de groupe avec ma classe de RPIP. L'objectif était de concevoir la couverture d'un jeu de cartes ayant pour thème la déconstruction des clichés sur l'Afrique. À travers ce projet, nous voulions inviter les joueurs à remettre en question les idées reçues et à découvrir une vision plus authentique et nuancée du continent.",
+      "Pour illustrer cette intention, j'ai choisi d'utiliser un motif inspiré du tissu wax africain, reconnaissable par ses couleurs vives et ses formes répétitives. Ce choix graphique évoque immédiatement l'identité visuelle associée à de nombreuses cultures africaines, tout en apportant une composition dynamique et impactante.",
+      "Le titre « True Africa » met en avant l'idée de découvrir la « vraie » Afrique, au-delà des stéréotypes souvent véhiculés. J'ai également opté pour une typographie expressive et contrastée afin de renforcer le caractère ludique du jeu et d'attirer l'attention dès le premier regard.",
+      "Ce projet m'a permis de travailler sur la création d'une identité visuelle autour d'un message engagé, en utilisant le design comme un moyen de sensibiliser et de transmettre des valeurs d'ouverture et de découverte."
+    ]
+  },
+  {
+    id: "heliogravure", title: "L'Héliogravure", kind: "Présentation orale",
+    link: { href: "https://canva.link/d6tcbsypy09rido", label: "Voir la présentation sur Canva" },
+    specs: [["Contexte", "Exposé sur les procédés d'impression"], ["Outils", "Canva, outil plume"], ["Sujet", "L'héliogravure, impression en taille-douce"]],
+    images: [{ src: M + "a14b4c_8f83ec9160584aa4a42368837b5d667f~mv2.png" + FIT + "heliogravure.png", alt: "Diapositive de titre « L'Héliogravure » avec des formes bleues et orange", cap: "Diapositive de titre" }],
+    text: [
+      "Dans le cadre d'un projet réalisé en classe, nous devions préparer un exposé sur les différents procédés d'impression. Chaque élève avait pour objectif de présenter une technique spécifique afin de créer une présentation collective riche et variée.",
+      "Pour ma part, j'ai choisi de travailler sur l'héliogravure, un procédé d'impression en taille-douce reconnu pour la qualité et la précision de ses rendus. J'ai effectué des recherches afin de comprendre son fonctionnement, son histoire ainsi que ses domaines d'application.",
+      "J'ai également porté une attention particulière à la conception visuelle de ma présentation. Je l'ai personnalisée en intégrant des images en lien avec le sujet, mais aussi en créant mes propres éléments graphiques. Pour cela, j'ai utilisé l'outil plume afin de réaliser différentes formes et compositions visuelles, ce qui a renforcé l'identité graphique de mon travail.",
+      "Ce projet m'a permis de développer à la fois mes compétences en recherche, en synthèse d'informations et en design graphique, tout en expérimentant la création d'une présentation structurée et esthétique."
+    ]
+  },
+  {
+    id: "jordan-focus", title: "Jordan Focus", kind: "Affiche",
+    specs: [["Contexte", "Projet personnel, à 16 ans"], ["Support", "Affiche"], ["Axes", "Typographie, mise en page, image"]],
+    images: [{ src: M + "a14b4c_a296825f2cf244c19ad5337af8f75218~mv2.png" + FIT + "jordan-focus.png", alt: "Affiche Jordan Focus : photo de Michael Jordan, titre vertical et mot GOAT en lettres détourées", cap: "« Il faut se fixer des buts avant de pouvoir les atteindre »" }],
+    text: [
+      "Ce projet fait partie de mes premières expérimentations en design graphique. Je l'ai réalisé à l'âge de 16 ans, alors que je commençais à créer des visuels pour développer mon portfolio.",
+      "Pour cette affiche, je me suis inspiré de compositions éditoriales mêlant typographie imposante, photographie et mise en page minimaliste. Mon objectif était de créer un visuel dynamique, avec une hiérarchie typographique forte capable de capter immédiatement le regard.",
+      "J'ai choisi Michael Jordan comme sujet, car c'est un sportif que j'apprécie particulièrement. Au-delà de ses performances, il incarne des valeurs de discipline, de persévérance et de détermination. Le titre « Jordan Focus » fait référence à sa capacité à rester concentré sur ses objectifs, tandis que le mot « GOAT » (« Greatest Of All Time ») met en avant son statut emblématique dans le monde du sport.",
+      "Ce projet m'a permis d'explorer la mise en page, la typographie et l'équilibre entre l'image et le texte afin de créer une composition moderne et percutante."
+    ]
+  }
+];
+
+const crops = '<span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>';
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+document.getElementById("grid").innerHTML = projects.map(p => p.feature ? `
+  <a class="card feature" href="#${p.id}">
+    <div class="plate">${crops}<img class="f-logo" src="${p.cover.logo}" alt="Logo ${esc(p.title)}"><span class="f-swatches" aria-hidden="true"><i style="background:#ee7529"></i><i style="background:#f39719"></i><i style="background:#68c9f2"></i><i style="background:#215aa6"></i></span></div>
+    <div class="meta"><h3>${esc(p.title)} <span class="tag-wip">${esc(p.status)}</span></h3><span class="mono">${esc(p.kind)}</span></div>
+    <span class="more">Voir le projet et mon parcours →</span>
+  </a>` : `
+  <a class="card" href="#${p.id}">
+    <div class="plate">${crops}<img src="${p.images[0].src}" alt="${esc(p.images[0].alt)}" loading="lazy"></div>
+    <div class="meta"><h3>${esc(p.title)}</h3><span class="mono">${esc(p.kind)}</span></div>
+    <span class="more">Voir le projet →</span>
+  </a>`).join("");
+
+const dlg = document.getElementById("detail");
+let current = -1;
+
+function render(i) {
+  const p = projects[i];
+  current = i;
+  document.getElementById("d-kicker").textContent = p.kind;
+  document.getElementById("d-title").textContent = p.title;
+  document.getElementById("d-specs").innerHTML = p.specs.map(([k, v]) => `<li><span class="mono">${esc(k)}</span><span>${esc(v)}</span></li>`).join("");
+  document.getElementById("d-text").innerHTML = p.text.map(t => `<p>${esc(t)}</p>`).join("") + (p.link ? `<a class="btn btn-link" href="${p.link.href}" target="_blank" rel="noopener">${esc(p.link.label)} ↗</a>` : "");
+  document.getElementById("d-imgs").innerHTML = p.images.map(im => `
+    <figure>${crops}<img src="${im.src}" alt="${esc(im.alt)}"><figcaption class="mono">${esc(im.cap)}</figcaption></figure>`).join("");
+  const dc = document.getElementById("d-case");
+  const tp = p.caseTpl && document.getElementById(p.caseTpl);
+  dc.innerHTML = tp ? tp.innerHTML : "";
+  dc.hidden = !tp;
+  dlg.scrollTop = 0;
+}
+
+function route() {
+  const id = location.hash.slice(1);
+  const i = projects.findIndex(p => p.id === id);
+  if (i >= 0) {
+    render(i);
+    if (!dlg.open) { dlg.showModal(); document.body.style.overflow = "hidden"; }
+  } else if (dlg.open) {
+    dlg.close();
+  }
+}
+
+function closeDetail() {
+  const last = projects[current]?.id;
+  if (dlg.open) dlg.close();
+  history.replaceState(null, "", "#projets");
+  const card = last && document.querySelector(`a[href="#${last}"]`);
+  if (card) card.focus({ preventScroll: false });
+}
+
+dlg.addEventListener("close", () => { document.body.style.overflow = ""; if (projects.some(p => "#" + p.id === location.hash)) history.replaceState(null, "", "#projets"); });
+dlg.addEventListener("cancel", e => { e.preventDefault(); closeDetail(); });
+document.getElementById("d-close").addEventListener("click", closeDetail);
+document.getElementById("d-prev").addEventListener("click", () => { location.hash = projects[(current - 1 + projects.length) % projects.length].id; });
+document.getElementById("d-next").addEventListener("click", () => { location.hash = projects[(current + 1) % projects.length].id; });
+window.addEventListener("hashchange", route);
+const copyBtn = document.getElementById("copy-mail");
+copyBtn.addEventListener("click", async () => {
+  const mail = "sachagomispro@gmail.com";
+  try { await navigator.clipboard.writeText(mail); copyBtn.textContent = "Copié ✓"; }
+  catch (e) { const r = document.createRange(); r.selectNodeContents(copyBtn.previousElementSibling); const s = getSelection(); s.removeAllRanges(); s.addRange(r); copyBtn.textContent = "Sélectionné"; }
+  setTimeout(() => { copyBtn.textContent = "Copier"; }, 2000);
+});
+route();
+</script>
+</body>
+</html>
